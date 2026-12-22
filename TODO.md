@@ -24,6 +24,25 @@ Custom app icon. Proactive BLE reconnection with full state sync on disconnect.
 
 ---
 
+## CYD port with desktop approvals (cyd/) — In progress
+
+Separate ESP32-2432S028R ("CYD", 320x240 ILI9341, resistive touch) firmware. It speaks the
+claude-desktop-buddy protocol over BLE, so the Claude desktop app shows the status and the
+board answers permission prompts by tap.
+
+- [x] Protocol parser and reply builder (`cyd/main/buddy_proto.c`), with host tests (`make -C cyd/test test`, 43 checks, ASan and UBSan clean)
+- [x] Generated 5x7 UI font (`cyd/tools/gen_font5x7.py`)
+- [x] Display, touch, NimBLE NUS service, status and approval screens, `main.c`: written
+- [x] Compile with ESP-IDF 5.4.2 for ESP32: builds with no warnings to 581,904 bytes (45% of the app partition free). Not yet run on hardware
+- [x] ILI9341 driven directly over the panel IO API, so no extra managed component is needed
+- [ ] Flash, check colors, orientation and touch calibration on the board
+- [ ] Verify pairing with the Windows desktop app in Developer Mode
+- [ ] Port the Clawd sprites and the working animations
+- [ ] Optional: BLE encryption (LE Secure Connections bonding, per the protocol doc)
+- [ ] Optional: physical buttons as an alternative to tapping
+
+---
+
 ## Code-review hardening (attention-hooks branch) — Complete
 
 Multi-agent review of the attention-hooks work surfaced 15 findings; fixes:
